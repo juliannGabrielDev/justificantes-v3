@@ -1,9 +1,106 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@import 'tailwindcss';
+@import 'uniwind';
+
+@theme {
+	--font-sans-extralight: AtkinsonHyperlegibleNext_200ExtraLight;
+	--font-sans-extralight-italic: AtkinsonHyperlegibleNext_200ExtraLight_Italic;
+	--font-sans-light: AtkinsonHyperlegibleNext_300Light;
+	--font-sans-light-italic: AtkinsonHyperlegibleNext_300Light_Italic;
+	--font-sans: AtkinsonHyperlegibleNext_400Regular;
+	--font-sans-italic: AtkinsonHyperlegibleNext_400Regular_Italic;
+	--font-sans-medium: AtkinsonHyperlegibleNext_500Medium;
+	--font-sans-medium-italic: AtkinsonHyperlegibleNext_500Medium_Italic;
+	--font-sans-semibold: AtkinsonHyperlegibleNext_600SemiBold;
+	--font-sans-semibold-italic: AtkinsonHyperlegibleNext_600SemiBold_Italic;
+	--font-sans-bold: AtkinsonHyperlegibleNext_700Bold;
+	--font-sans-bold-italic: AtkinsonHyperlegibleNext_700Bold_Italic;
+	--font-sans-extrabold: AtkinsonHyperlegibleNext_800ExtraBold;
+	--font-sans-extrabold-italic: AtkinsonHyperlegibleNext_800ExtraBold_Italic;
+	--font-sans-black: AtkinsonHyperlegibleNext_800ExtraBold;
+	--font-sans-black-italic: AtkinsonHyperlegibleNext_800ExtraBold_Italic;
+	--font-display: BagelFatOne_400Regular;
+	--font-heading-light: AlanSans_300Light;
+	--font-heading: AlanSans_400Regular;
+	--font-heading-medium: AlanSans_500Medium;
+	--font-heading-semibold: AlanSans_600SemiBold;
+	--font-heading-bold: AlanSans_700Bold;
+	--font-heading-extrabold: AlanSans_800ExtraBold;
+	--font-heading-black: AlanSans_900Black;
+
+	/* Colors */
+	--color-primary: var(--color-sky-300);
+	--color-on-primary: var(--color-sky-900);
+	--color-outline-primary: var(--color-sky-400);
+	--color-shadow-primary: var(--color-sky-300);
+	--color-secondary: var(--color-yellow-300);
+	--color-on-secondary: var(--color-yellow-900);
+	--color-outline-secondary: var(--color-yellow-400);
+	--color-shadow-secondary: var(--color-yellow-300);
+}
+
+@layer theme {
+	:root {
+		@variant light {
+			--color-surface-field-focus: #eff6ff;
+			--color-divider: var(--color-zinc-200);
+
+			/* surface */
+			--color-surface-dim: var(--color-zinc-200);
+			--color-surface: var(--color-zinc-100);
+			--color-surface-bright: var(--color-white);
+
+			/* surface container */
+			--color-surface-container-low: var(--color-zinc-200);
+			--color-inverse-surface-container-low: var(--color-zinc-950);
+			--color-surface-container: var(--color-white);
+			--color-sc-hover: var(
+				--color-zinc-100
+			); /* surface container hover */
+			--color-inverse-surface-container: #101013;
+			--color-surface-container-high: var(--color-zinc-50);
+			--color-sch-hover: var(
+				--color-zinc-100
+			); /* surface container high hover */
+			--color-inverse-surface-container-high: var(--color-zinc-900);
+			--color-surface-container-highest: var(--color-zinc-200);
+
+			--color-on-surface: var(--color-zinc-800);
+			--color-inverse-on-surface: var(--color-zinc-100);
+			--color-on-surface-variant: var(--color-zinc-600);
+
+			--color-outline: var(--color-zinc-950); /* borders */
+			--color-outline-variant: var(--color-zinc-400);
+			--color-shadow: var(--color-zinc-700);
+		}
+
+		@variant dark {
+			/* Shadow */
+			--color-shadow: var(--color-zinc-300);
+
+			--color-surface-field-focus: #1d1d1e;
+			--color-divider: var(--color-zinc-800);
+
+			--color-surface-dim: var(--color-zinc-950);
+			--color-surface: var(--color-zinc-900);
+			--color-surface-bright: var(--color-zinc-900);
+
+			--color-surface-container-low: var(--color-zinc-950);
+			--color-inverse-surface-container-low: var(--color-white);
+			--color-surface-container: #101013;
+			--color-sc-hover: var(--color-zinc-900);
+			--color-inverse-surface-container: var(--color-white);
+			--color-surface-container-high: var(--color-zinc-900);
+			--color-sch-hover: var(--color-zinc-800);
+			--color-inverse-surface-container-high: var(--color-zinc-50);
+			--color-surface-container-highest: var(--color-zinc-800);
+
+			--color-on-surface: var(--color-zinc-100);
+			--color-inverse-on-surface: var(--color-zinc-800);
+			--color-on-surface-variant: var(--color-zinc-300);
+
+			--color-outline: var(--color-zinc-50);
+			--color-outline-variant: var(--color-zinc-500);
+			--color-shadow: var(--color-zinc-300);
+		}
+	}
 }
