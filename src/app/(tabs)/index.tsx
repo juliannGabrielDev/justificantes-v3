@@ -1,10 +1,9 @@
-import { router } from 'expo-router';
-import { Pressable, ScrollView, View } from 'react-native';
-
 import { HomeFooter } from '@/components/home-footer';
 import { HomeStats } from '@/components/home-stats';
 import { StyledText } from '@/components/styled-text';
 import { useHaptics } from '@/hooks/use-haptics';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, View } from 'react-native';
 
 export default function HomeScreen() {
 	const haptics = useHaptics();

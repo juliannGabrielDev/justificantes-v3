@@ -17,7 +17,7 @@ export default function TabsLayout() {
 				}}
 				tabBar={(props) => <BottomAppBar {...props} />}
 			>
-				<Tabs.Screen name="index" options={{ title: 'Home' }} />
+				<Tabs.Screen name="home" options={{ title: 'Home' }} />
 				<Tabs.Screen name="new" options={{ title: 'New' }} />
 				<Tabs.Screen name="history" options={{ title: 'History' }} />
 			</Tabs>

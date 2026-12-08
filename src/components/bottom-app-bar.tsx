@@ -23,7 +23,7 @@ import { useUniwind } from 'uniwind';
 import { useHaptics } from '@/hooks/use-haptics';
 
 const TAB_ICONS = {
-	index: {
+	home: {
 		solid: HomeSolidIcon,
 		outline: HomeOutlineIcon,
 	},
@@ -103,7 +103,7 @@ function TabItem({
 		transform: [{ scale: pressScale.value * iconScale.value }],
 	}));
 
-	const iconSet = TAB_ICONS[routeName as TabRouteName] ?? TAB_ICONS.index;
+	const iconSet = TAB_ICONS[routeName as TabRouteName] ?? TAB_ICONS.home;
 	const Icon = isFocused ? iconSet.solid : iconSet.outline;
 
 	const handleLayout = (event: LayoutChangeEvent) => {

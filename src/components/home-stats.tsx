@@ -56,7 +56,7 @@ export function HomeStats({
 
 	return (
 		<View
-			className={`w-full gap-4 rounded-[40px] bg-surface-container px-3 pt-3 pb-4 ${className ?? ''}`}
+			className={`w-full gap-4 rounded-[40px] bg-surface-container shadow-sm px-3 pt-3 pb-4 ${className ?? ''}`}
 		>
 			<StyledText
 				variant="title"
@@ -70,7 +70,10 @@ export function HomeStats({
 
 			<View className="gap-3">
 				{rows.map((row, rowIndex) => (
-					<View key={rowIndex} className="flex-row gap-2">
+					<View
+						key={rowIndex}
+						className="flex-row gap-2"
+					>
 						{row.map(({ key, ...cardProps }) => (
 							<StatCard
 								key={key}
