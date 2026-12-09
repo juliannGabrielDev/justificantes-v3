@@ -101,10 +101,7 @@ export function JustificanteCard({
 	const statusLabel = STATUS_LABELS[status];
 
 	const animatedStyle = useAnimatedStyle(() => ({
-		transform: [
-			{ scale: scale.value },
-			{ skewX: `${skew.value}deg` },
-		],
+		transform: [{ scale: scale.value }, { skewX: `${skew.value}deg` }],
 	}));
 
 	const cardBody = (
@@ -149,7 +146,10 @@ export function JustificanteCard({
 						accessibilityLabel={`${fractionInfo.label}: ${fractionInfo.category}`}
 						className="flex-row items-center justify-center gap-1 rounded-lg border border-outline-primary bg-primary px-2 py-1 shadow-[2px_2px_0px_0px_var(--color-shadow-primary)]"
 					>
-						<FractionIcon size={16} color="#024a70" />
+						<FractionIcon
+							size={16}
+							color="#024a70"
+						/>
 						<StyledText
 							variant="label"
 							size="sm"
@@ -162,7 +162,10 @@ export function JustificanteCard({
 
 					{attachment && AttachmentIcon ? (
 						<View className="flex-row items-center justify-center gap-1 rounded-lg border border-outline-secondary bg-secondary px-2 py-1 shadow-[2px_2px_0px_0px_var(--color-shadow-secondary)]">
-							<AttachmentIcon size={16} color="#733e0a" />
+							<AttachmentIcon
+								size={16}
+								color="#35530E"
+							/>
 							<StyledText
 								variant="label"
 								size="sm"

@@ -32,10 +32,10 @@
 	--color-on-primary: var(--color-sky-900);
 	--color-outline-primary: var(--color-sky-400);
 	--color-shadow-primary: var(--color-sky-300);
-	--color-secondary: var(--color-yellow-300);
-	--color-on-secondary: var(--color-yellow-900);
-	--color-outline-secondary: var(--color-yellow-400);
-	--color-shadow-secondary: var(--color-yellow-300);
+	--color-secondary: var(--color-lime-300);
+	--color-on-secondary: var(--color-lime-900);
+	--color-outline-secondary: var(--color-lime-400);
+	--color-shadow-secondary: var(--color-lime-300);
 }
 
 @layer theme {
