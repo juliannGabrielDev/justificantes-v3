@@ -36,6 +36,7 @@
 	--color-on-secondary: var(--color-lime-900);
 	--color-outline-secondary: var(--color-lime-400);
 	--color-shadow-secondary: var(--color-lime-300);
+	--color-danger: var(--color-red-500);
 }
 
 @layer theme {
@@ -70,13 +71,14 @@
 
 			--color-outline: var(--color-zinc-950); /* borders */
 			--color-outline-variant: var(--color-zinc-400);
+			--color-inverse-outline: var(--color-zinc-300);
+			--color-outline-focus: var(--color-sky-400);
 			--color-shadow: var(--color-zinc-700);
+			--color-inverse-shadow: var(--color-zinc-200);
+			--color-shadow-focus: var(--color-sky-300);
 		}
 
 		@variant dark {
-			/* Shadow */
-			--color-shadow: var(--color-zinc-300);
-
 			--color-surface-field-focus: #1d1d1e;
 			--color-divider: var(--color-zinc-800);
 
@@ -100,7 +102,11 @@
 
 			--color-outline: var(--color-zinc-50);
 			--color-outline-variant: var(--color-zinc-500);
+			--color-inverse-outline: var(--color-zinc-700);
+			--color-outline-focus: var(--color-sky-400);
 			--color-shadow: var(--color-zinc-300);
+			--color-inverse-shadow: var(--color-zinc-800);
+			--color-shadow-focus: var(--color-sky-300);
 		}
 	}
 }
