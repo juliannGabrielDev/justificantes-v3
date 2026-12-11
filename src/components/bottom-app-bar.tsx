@@ -201,6 +201,11 @@ export function BottomAppBar({
 			style={{ paddingBottom: insets.bottom + 8 }}
 			pointerEvents="box-none"
 		>
+			<View
+				pointerEvents="none"
+				className="absolute inset-x-0 bottom-0 bg-surface-container"
+				style={{ height: insets.bottom }}
+			/>
 			<View className="rounded-4xl border-2 border-outline bg-surface-bright p-2 shadow-[4px_4px_0px_0px_var(--color-shadow)]">
 				<View className="relative flex-row items-center justify-center gap-2">
 					<Animated.View
