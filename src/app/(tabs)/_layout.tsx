@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { router, Tabs } from 'expo-router';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,7 +17,9 @@ export default function TabsLayout() {
 				className="absolute inset-x-0 top-0 bg-surface-container"
 				style={{ height: insets.top }}
 			/>
-			<TopAppBar />
+			<TopAppBar
+				onBellPress={() => router.push('/notifications')}
+			/>
 			<Tabs
 				screenOptions={{
 					headerShown: false,

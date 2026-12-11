@@ -28,6 +28,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useUniwind } from 'uniwind';
@@ -39,6 +40,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
 	const { theme } = useUniwind();
 	const [splashDone, setSplashDone] = useState(false);
+	const surfaceColor = theme === 'dark' ? '#18181b' : '#f4f4f5';
 	const [loaded, error] = useFonts({
 		AlanSans_300Light,
 		AlanSans_400Regular,
@@ -65,6 +67,10 @@ export default function RootLayout() {
 	});
 
 	useEffect(() => {
+		SystemUI.setBackgroundColorAsync(surfaceColor);
+	}, [surfaceColor]);
+
+	useEffect(() => {
 		if (loaded || error) {
 			SplashScreen.hideAsync();
 		}
@@ -75,7 +81,9 @@ export default function RootLayout() {
 	}
 
 	return (
-		<GestureHandlerRootView style={{ flex: 1 }}>
+		<GestureHandlerRootView
+			style={{ flex: 1, backgroundColor: surfaceColor }}
+		>
 			<StatusBar
 				style={
 					!splashDone
@@ -86,9 +94,18 @@ export default function RootLayout() {
 				}
 			/>
 			<SplashProvider finished={splashDone}>
-				<Stack screenOptions={{ headerShown: false }}>
-					<Stack.Screen name="index" />
+				<Stack
+					screenOptions={{
+						headerShown: false,
+						contentStyle: { backgroundColor: surfaceColor },
+					}}
+				>
+					<Stack.Screen
+						name="index"
+						options={{ contentStyle: { backgroundColor: '#74d4ff' } }}
+					/>
 					<Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+					<Stack.Screen name="notifications" />
 				</Stack>
 			</SplashProvider>
 			{!splashDone ? (
