@@ -4,6 +4,7 @@ import { Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { OverviewStickers } from '@/components/overview-stickers';
 import { StyledText } from '@/components/styled-text';
 
 const TITLE_LINES = ['Jus', 'tifi', 'can', 'tes.'] as const;
@@ -18,7 +19,7 @@ export default function OverviewScreen() {
 
 	return (
 		<View
-			className="flex-1 items-center gap-4 bg-primary px-5"
+			className="flex-1 items-center gap-4 overflow-hidden bg-primary px-5"
 			style={{
 				paddingTop: Math.max(insets.top + 24, 64),
 				paddingBottom: Math.max(insets.bottom + 32, 64),
@@ -26,7 +27,10 @@ export default function OverviewScreen() {
 		>
 			<StatusBar style="dark" />
 
-			<View className="w-full flex-1 items-start justify-center gap-4">
+			<View
+				pointerEvents="none"
+				className="z-10 w-full flex-1 items-start justify-center gap-4"
+			>
 				<StyledText
 					variant="title"
 					size="md"
@@ -56,10 +60,12 @@ export default function OverviewScreen() {
 				</View>
 			</View>
 
+			<OverviewStickers />
+
 			<Button
 				variant="super-secondary"
 				text="Empezar"
-				className="min-w-[159px]"
+				className="z-30 min-w-[159px]"
 				onPress={() => router.replace('/home')}
 			/>
 		</View>
