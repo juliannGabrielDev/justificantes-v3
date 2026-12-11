@@ -27,12 +27,18 @@ import { BagelFatOne_400Regular } from '@expo-google-fonts/bagel-fat-one';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useUniwind } from 'uniwind';
+import { AnimatedSplash, SplashProvider } from '@/components/animated-splash';
 import '../global.css';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+	const { theme } = useUniwind();
+	const [splashDone, setSplashDone] = useState(false);
 	const [loaded, error] = useFonts({
 		AlanSans_300Light,
 		AlanSans_400Regular,
@@ -69,9 +75,25 @@ export default function RootLayout() {
 	}
 
 	return (
-		<Stack screenOptions={{ headerShown: false }}>
-			<Stack.Screen name="index" />
-			<Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
-		</Stack>
+		<GestureHandlerRootView style={{ flex: 1 }}>
+			<StatusBar
+				style={
+					!splashDone
+						? 'dark'
+						: theme === 'dark'
+							? 'light'
+							: 'dark'
+				}
+			/>
+			<SplashProvider finished={splashDone}>
+				<Stack screenOptions={{ headerShown: false }}>
+					<Stack.Screen name="index" />
+					<Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+				</Stack>
+			</SplashProvider>
+			{!splashDone ? (
+				<AnimatedSplash onFinish={() => setSplashDone(true)} />
+			) : null}
+		</GestureHandlerRootView>
 	);
 }
