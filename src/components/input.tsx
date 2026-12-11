@@ -5,9 +5,11 @@ import {
 	forwardRef,
 	type ReactNode,
 	useContext,
+	useEffect,
 	useState,
 } from 'react';
 import {
+	Keyboard,
 	Pressable,
 	type StyleProp,
 	TextInput,
@@ -69,6 +71,13 @@ function InputRoot({
 }: InputRootProps) {
 	const [isFocused, setIsFocused] = useState(false);
 
+	useEffect(() => {
+		const subscription = Keyboard.addListener('keyboardDidHide', () => {
+			setIsFocused(false);
+		});
+		return () => subscription.remove();
+	}, []);
+
 	return (
 		<InputContext.Provider
 			value={{ isFocused, setIsFocused, hasError, variant }}
@@ -108,7 +117,7 @@ function InputLabel({
 				<StyledText
 					variant="label"
 					size="lg"
-					weight="medium"
+					weight="semibold"
 					className="text-danger"
 				>
 					*
